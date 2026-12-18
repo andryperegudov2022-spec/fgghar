@@ -120,7 +120,7 @@ void* EspLoop(void*) {
     while (true) {
         if (!g_localPlayer) { usleep(16000); continue; }
         
-        Vector3 myPos = GetPosition(g_localPlayer);
+       Vector3 myPos = GetPosition(g_localPlayer);
         int myTeam = SafeRead<uint8_t>(g_localPlayer + PC_TEAM + UNITY_HEADER);
         
         for (uintptr_t p : g_players) {
