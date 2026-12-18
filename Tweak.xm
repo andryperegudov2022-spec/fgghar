@@ -1,10 +1,17 @@
-#import "Offsets.h"
+// === ИСПРАВЛЕННОЕ НАЧАЛО TWEAK.XM ===
+#import <UIKit/UIKit.h>
+#import <Foundation/Foundation.h>
 #include <mach-o/dyld.h>
 #include <pthread.h>
 #include <cmath>
 #include <vector>
 #include <cstdio>
+#include <unistd.h>       // Для usleep
+#include <dispatch/dispatch.h> // Для dispatch_after, DISPATCH_TIME_NOW
 #include "fishhook.h"
+#include "Offsets.h"
+
+// ... остальной код без изменений ...
 
 // Глобальные данные
 static std::vector<uintptr_t> g_players;
