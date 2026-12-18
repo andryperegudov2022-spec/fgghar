@@ -1,4 +1,4 @@
-name: Build iOS Tweak
+name: Build iOS Dylib
 on: [push]
 
 jobs:
@@ -11,12 +11,12 @@ jobs:
         run: |
           git clone --recursive https://github.com/theos/theos.git $THEOS
           
-      - name: Build Tweak
+      - name: Build Dylib
         run: |
           make package FINALPACKAGE=1
           
-      - name: Upload Artifact
+      - name: Upload Dylib Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Standoff-ESP
-          path: packages/*.deb
+          name: StandoffESP-Dylib
+          path: .theos/obj/debug*/StandoffESP.dylib
