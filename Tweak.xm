@@ -120,7 +120,7 @@ void* EspLoop(void*) {
         // Отрисовка
         if (g_renderInitialized && g_mainCamera) {
             ImGui_ImplMetal_NewFrame([MTLRenderPassDescriptor renderPassDescriptor]); // Упрощенно
-            ImGui::NewFrame();
+            Vector3 myPos = GetPosition(g_localPlayer);
             
             // Создаем прозрачное окно на весь экран
             ImGui::SetNextWindowSize(ImVec2(g_screenWidth, g_screenHeight));
