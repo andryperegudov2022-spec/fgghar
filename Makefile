@@ -15,5 +15,6 @@ StandoffESP_CFLAGS_imgui_impl_metal.mm = -fno-objc-arc
 StandoffESP_LDFLAGS = -framework Metal -framework UIKit -framework Foundation
 
 include $(THEOS)/makefiles/library.mk
+
 after-package::
 	@cp $(THEOS_OBJ_DIR)/$(LIBRARY_NAME).dylib ./StandoffESP.dylib || true
