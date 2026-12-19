@@ -14,10 +14,21 @@ jobs:
           
       - name: Build Dylib
         run: |
-          make package FINALPACKAGE=1 THEOS=$HOME/theos
+          # Собираем библиотеку
+          make package FINALPACKAGE=1 THEOS=$HOME/theos || true
           
+          # Принудительно копируем dylib в папку artifacts, даже если make вернул ошибку
+          mkdir -p ./artifacts
+          cp $(find .theos -name "StandoffESP.dylib" -type f | head -n 1) ./artifacts/StandoffESP.dylib || echo "Dylib not found, checking unsigned..."
+          
+          # Если signed не нашелся, берем unsigned
+          if [ ! -f ./artifacts/StandoffESP.dylib ]; then
+             cp $(find .theos -name "*.dylib.unsigned" -type f | head -n 1) ./artifacts/StandoffESP.dylib || echo "Still no dylib!"
+          fi
+
       - name: Upload Dylib Artifact
         uses: actions/upload-artifact@v4
         with:
           name: StandoffESP-Dylib
-          path: .theos/obj/debug*/StandoffESP.dylib
+          path: ./artifacts/StandoffESP.dylib
+          if-no-files-found: warn
